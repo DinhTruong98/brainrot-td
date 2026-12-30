@@ -33,10 +33,10 @@ const fail=m=>{load.style.display="flex";note.textContent="Không chạy đượ
 const Ctx=window.AudioContext||window.webkitAudioContext,ears=[];
 if(Ctx)window.AudioContext=class extends Ctx{constructor(o){super(o);ears.push(this)}};
 document.addEventListener("visibilitychange",()=>ears.forEach(c=>(document.hidden?c.suspend():c.resume()).catch(()=>{})));
-const s=document.createElement("script");s.src="Build/958638523ac261cbfcc65d11b3f8df83.loader.js";
+const s=document.createElement("script");s.src="Build/5e649989b4490fa641393def67661fcf.loader.js";
 s.onerror=()=>fail("tải file bị lỗi, thử mở lại trang");
 s.onload=()=>createUnityInstance(document.getElementById("game"),{
-  dataUrl:"Build/b3b68b0596f754871fdab23f0c27d585.data.unityweb",frameworkUrl:"Build/28ee1e87412005bae7061bc1a5efc1d5.framework.js.unityweb",codeUrl:"Build/2f193e6b5faefcaa646b39e68c01a253.wasm.unityweb",
+  dataUrl:"Build/6ce3387f1cb93825e60f9d8e4b3e40dd.data.unityweb",frameworkUrl:"Build/28ee1e87412005bae7061bc1a5efc1d5.framework.js.unityweb",codeUrl:"Build/eb5dc1fc2300ab6f3e00d3187c08b48e.wasm.unityweb",
   streamingAssetsUrl:"StreamingAssets",companyName:"Pets",productName:"Brainrot Tower Defence",productVersion:"0.1",
   matchWebGLToCanvasSize:true,devicePixelRatio:Math.min(window.devicePixelRatio||1,2),
   showBanner:(m,t)=>{if(t==="error")fail(m);else console.warn(m)}
