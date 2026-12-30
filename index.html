@@ -29,10 +29,10 @@ canvas{display:block;width:100%;height:100%;outline:none;-webkit-tap-highlight-c
 <script>
 const note=document.getElementById("note"),fill=document.getElementById("fill"),load=document.getElementById("load");
 const fail=m=>{load.style.display="flex";note.textContent="Không chạy được: "+m};
-const s=document.createElement("script");s.src="Build/f6bae1c97524233440a05a36947634cc.loader.js";
+const s=document.createElement("script");s.src="Build/ec44810544ed9385a53a859b2c6e9e74.loader.js";
 s.onerror=()=>fail("tải file bị lỗi, thử mở lại trang");
 s.onload=()=>createUnityInstance(document.getElementById("game"),{
-  dataUrl:"Build/61707b0c04b6d78991e9f50bf818c016.data.unityweb",frameworkUrl:"Build/2c14118d63dac714e4f717f78f20fcd0.framework.js.unityweb",codeUrl:"Build/eee8f7e3bf958236782a854af8a99024.wasm.unityweb",
+  dataUrl:"Build/544e118a9dcbf607fa51dc4af783172b.data.unityweb",frameworkUrl:"Build/00fb2361347c295aca0f4d1068d57e27.framework.js.unityweb",codeUrl:"Build/684a6bebea49579d4ed34d4fbddde361.wasm.unityweb",
   streamingAssetsUrl:"StreamingAssets",companyName:"Pets",productName:"Brainrot Tower Defence",productVersion:"0.1",
   matchWebGLToCanvasSize:true,devicePixelRatio:Math.min(window.devicePixelRatio||1,2),
   showBanner:(m,t)=>{if(t==="error")fail(m);else console.warn(m)}
