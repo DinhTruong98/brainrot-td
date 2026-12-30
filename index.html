@@ -16,23 +16,23 @@ html,body{margin:0;height:100%;background:#17113A;overflow:hidden;overscroll-beh
 @supports(height:100dvh){@media(min-aspect-ratio:62/100){#frame{width:46dvh}}}
 canvas{display:block;width:100%;height:100%;outline:none;-webkit-tap-highlight-color:transparent}
 #load{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#17113A;text-align:center;padding:0 24px}
-#load b{font-size:30px;letter-spacing:.5px}
-#bar{width:min(260px,70%);height:16px;border:3px solid #f2b83c;border-radius:12px;overflow:hidden;background:#2a2360}
-#fill{width:0;height:100%;background:#ffc83d;transition:width .2s}
-#play{display:none;border:4px solid #1c5c22;border-radius:18px;background:#5fc53a;color:#fff;font:800 28px system-ui,sans-serif;padding:14px 54px}
+#load img{width:min(330px,86%);image-rendering:pixelated}
+#bar{width:min(260px,70%);height:16px;border:4px solid #f2b83c;box-shadow:0 0 0 4px #1b1030;background:#2d2045}
+#fill{width:0;height:100%;background:linear-gradient(#fff08a 0 25%,#ffd541 25% 75%,#ff9433 75%);transition:width .2s}
+#play{display:none;border:0;box-shadow:0 -4px #1b1030,0 4px #1b1030,-4px 0 #1b1030,4px 0 #1b1030,inset 0 -8px #1f6b4f,inset 0 4px #c8f58a;background:#59b858;color:#fff;font:800 28px system-ui,sans-serif;padding:14px 54px}
 #note{font-size:15px;color:#c9c9f0;min-height:3em;white-space:pre-line}
 </style>
 </head>
 <body>
 <div id="frame"><canvas id="game" tabindex="-1"></canvas>
-<div id="load"><b>BRAINROT TOWER DEFENCE</b><div id="bar"><div id="fill"></div></div><div id="note">Đang tải…</div><button id="play">CHƠI</button></div></div>
+<div id="load"><img src="cover.png" alt="BRAINROT TOWER DEFENCE"><div id="bar"><div id="fill"></div></div><div id="note">Đang tải…</div><button id="play">CHƠI</button></div></div>
 <script>
 const note=document.getElementById("note"),fill=document.getElementById("fill"),load=document.getElementById("load");
 const fail=m=>{load.style.display="flex";note.textContent="Không chạy được: "+m};
-const s=document.createElement("script");s.src="Build/ec44810544ed9385a53a859b2c6e9e74.loader.js";
+const s=document.createElement("script");s.src="Build/2598daff0d2ca54c7ef0d0b8fdec8f70.loader.js";
 s.onerror=()=>fail("tải file bị lỗi, thử mở lại trang");
 s.onload=()=>createUnityInstance(document.getElementById("game"),{
-  dataUrl:"Build/544e118a9dcbf607fa51dc4af783172b.data.unityweb",frameworkUrl:"Build/00fb2361347c295aca0f4d1068d57e27.framework.js.unityweb",codeUrl:"Build/684a6bebea49579d4ed34d4fbddde361.wasm.unityweb",
+  dataUrl:"Build/3e0e9a7b8b0ff31c929a107d60cb9787.data.unityweb",frameworkUrl:"Build/76a56b11bdd4ceda69fdb8db28ab0bfc.framework.js.unityweb",codeUrl:"Build/dc3e47e8902fa122630ffd1fdfc8d8bc.wasm.unityweb",
   streamingAssetsUrl:"StreamingAssets",companyName:"Pets",productName:"Brainrot Tower Defence",productVersion:"0.1",
   matchWebGLToCanvasSize:true,devicePixelRatio:Math.min(window.devicePixelRatio||1,2),
   showBanner:(m,t)=>{if(t==="error")fail(m);else console.warn(m)}
