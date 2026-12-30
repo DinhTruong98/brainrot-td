@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#17113A">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🐵</text></svg>">
+<title>Brainrot Tower Defence</title>
+<style>
+html,body{margin:0;height:100%;background:#17113A;overflow:hidden;overscroll-behavior:none;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;font-family:system-ui,sans-serif;color:#fff5cc}
+/* the game is made for an upright phone: whole screen there, a phone-shaped frame in the middle on a computer */
+#frame{position:fixed;inset:0;margin:auto;width:100vw;height:100vh}
+@supports(height:100dvh){#frame{height:100dvh}}
+@media(min-aspect-ratio:62/100){#frame{width:46vh}}
+@supports(height:100dvh){@media(min-aspect-ratio:62/100){#frame{width:46dvh}}}
+canvas{display:block;width:100%;height:100%;outline:none;-webkit-tap-highlight-color:transparent}
+#load{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#17113A;text-align:center;padding:0 24px}
+#load b{font-size:30px;letter-spacing:.5px}
+#bar{width:min(260px,70%);height:16px;border:3px solid #f2b83c;border-radius:12px;overflow:hidden;background:#2a2360}
+#fill{width:0;height:100%;background:#ffc83d;transition:width .2s}
+#play{display:none;border:4px solid #1c5c22;border-radius:18px;background:#5fc53a;color:#fff;font:800 28px system-ui,sans-serif;padding:14px 54px}
+#note{font-size:15px;color:#c9c9f0;min-height:3em;white-space:pre-line}
+</style>
+</head>
+<body>
+<div id="frame"><canvas id="game" tabindex="-1"></canvas>
+<div id="load"><b>BRAINROT TOWER DEFENCE</b><div id="bar"><div id="fill"></div></div><div id="note">Đang tải…</div><button id="play">CHƠI</button></div></div>
+<script>
+const note=document.getElementById("note"),fill=document.getElementById("fill"),load=document.getElementById("load");
+const fail=m=>{load.style.display="flex";note.textContent="Không chạy được: "+m};
+const s=document.createElement("script");s.src="Build/9d2435bda4a632513f894cb647113354.loader.js";
+s.onerror=()=>fail("tải file bị lỗi, thử mở lại trang");
+s.onload=()=>createUnityInstance(document.getElementById("game"),{
+  dataUrl:"Build/8aa942e5fb5ad252cefd4d80a5863ffd.data.unityweb",frameworkUrl:"Build/bc919b29125ca55452dc4b043b7e1c0c.framework.js.unityweb",codeUrl:"Build/d91c97f63587c18302833a21d43e5036.wasm.unityweb",
+  streamingAssetsUrl:"StreamingAssets",companyName:"Pets",productName:"Brainrot Tower Defence",productVersion:"0.1",
+  matchWebGLToCanvasSize:true,devicePixelRatio:Math.min(window.devicePixelRatio||1,2),
+  showBanner:(m,t)=>{if(t==="error")fail(m);else console.warn(m)}
+},p=>{fill.style.width=Math.round(p*100)+"%";note.textContent=p<.9?"Đang tải… "+Math.round(p*100)+"%":"Đang mở game…"})
+.then(g=>{
+  window.unity=g;
+  const root=document.documentElement,play=document.getElementById("play");
+  // Android browsers can hide their bars, which gives the game the whole screen like the app; that needs a tap
+  if(!(matchMedia("(pointer:coarse)").matches&&root.requestFullscreen)){load.style.display="none";return}
+  document.getElementById("bar").style.display="none";note.textContent="Xong rồi!";play.style.display="block";
+  play.onclick=()=>{root.requestFullscreen({navigationUI:"hide"}).catch(()=>{});load.style.display="none";document.getElementById("game").focus()};
+}).catch(e=>fail(e));
+document.body.appendChild(s);
+document.addEventListener("contextmenu",e=>e.preventDefault());
+</script>
+</body>
+</html>
