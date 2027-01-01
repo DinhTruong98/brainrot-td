@@ -25,28 +25,34 @@ canvas{display:block;width:100%;height:100%;outline:none;-webkit-tap-highlight-c
 </head>
 <body>
 <div id="frame"><canvas id="game" tabindex="-1"></canvas>
-<div id="load"><img src="cover.png" alt="BRAINROT TOWER DEFENCE"><div id="bar"><div id="fill"></div></div><div id="note">Đang tải…</div><button id="play">CHƠI</button></div></div>
+<div id="load"><img src="cover.png" alt="BRAINROT TOWER DEFENCE"><div id="bar"><div id="fill"></div></div><div id="note"></div><button id="play"></button></div></div>
 <script>
 const note=document.getElementById("note"),fill=document.getElementById("fill"),load=document.getElementById("load");
-const fail=m=>{load.style.display="flex";note.textContent="Không chạy được: "+m};
+// ?lang=en, what the game wrote down, the language of the browser
+let lang=new URLSearchParams(location.search).get("lang");try{lang=lang||localStorage.getItem("lang")}catch(e){}
+lang=lang||((navigator.language||"").startsWith("vi")?"vi":"en");
+const say=lang==="vi"?{load:"Đang tải…",open:"Đang mở game…",done:"Xong rồi!",play:"CHƠI",fail:"Không chạy được: ",file:"tải file bị lỗi, thử mở lại trang"}
+  :{load:"Loading…",open:"Starting the game…",done:"Ready!",play:"PLAY",fail:"It won't start: ",file:"a file didn't load, try reloading the page"};
+document.documentElement.lang=lang==="vi"?"vi":"en";note.textContent=say.load;document.getElementById("play").textContent=say.play;
+const fail=m=>{load.style.display="flex";note.textContent=say.fail+m};
 // silent while another tab or app is in front
 const Ctx=window.AudioContext||window.webkitAudioContext,ears=[];
 if(Ctx)window.AudioContext=class extends Ctx{constructor(o){super(o);ears.push(this)}};
 document.addEventListener("visibilitychange",()=>ears.forEach(c=>(document.hidden?c.suspend():c.resume()).catch(()=>{})));
-const s=document.createElement("script");s.src="Build/35fb21c33e8f99e775aaf126c33398e2.loader.js";
-s.onerror=()=>fail("tải file bị lỗi, thử mở lại trang");
+const s=document.createElement("script");s.src="Build/1a399fb8f30ea15213a88615ee01ba03.loader.js";
+s.onerror=()=>fail(say.file);
 s.onload=()=>createUnityInstance(document.getElementById("game"),{
-  dataUrl:"Build/1a95a57001269b5f56462b794d8dd059.data.unityweb",frameworkUrl:"Build/e184d8b2e13853b837cf577b6dac32dd.framework.js.unityweb",codeUrl:"Build/a3e501129a9dffa5866643e38b58d06b.wasm.unityweb",
+  dataUrl:"Build/85a9fb202ea9db0fca250f1f3eedb746.data.unityweb",frameworkUrl:"Build/d7cbef80e6ccc58f72a1276a07392454.framework.js.unityweb",codeUrl:"Build/f2b398c7a1d0617870234fca2c31d23e.wasm.unityweb",
   streamingAssetsUrl:"StreamingAssets",companyName:"Pets",productName:"Brainrot Tower Defence",productVersion:"0.1",
   matchWebGLToCanvasSize:true,devicePixelRatio:Math.min(window.devicePixelRatio||1,2),
   showBanner:(m,t)=>{if(t==="error")fail(m);else console.warn(m)}
-},p=>{fill.style.width=Math.round(p*100)+"%";note.textContent=p<.9?"Đang tải… "+Math.round(p*100)+"%":"Đang mở game…"})
+},p=>{fill.style.width=Math.round(p*100)+"%";note.textContent=p<.9?say.load+" "+Math.round(p*100)+"%":say.open})
 .then(g=>{
   window.unity=g;
   const root=document.documentElement,play=document.getElementById("play");
   // Android browsers can hide their bars, which gives the game the whole screen like the app; that needs a tap
   if(!(matchMedia("(pointer:coarse)").matches&&root.requestFullscreen)){load.style.display="none";return}
-  document.getElementById("bar").style.display="none";note.textContent="Xong rồi!";play.style.display="block";
+  document.getElementById("bar").style.display="none";note.textContent=say.done;play.style.display="block";
   play.onclick=()=>{root.requestFullscreen({navigationUI:"hide"}).catch(()=>{});load.style.display="none";document.getElementById("game").focus()};
 }).catch(e=>fail(e));
 document.body.appendChild(s);
